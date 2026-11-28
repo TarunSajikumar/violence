@@ -1,0 +1,1412 @@
+================================================================================
+       CRISISGUARD v2.0 — INTEGRATED CRISIS RESPONSE & AI DETECTION SYSTEM
+                    Complete Merged Project Documentation
+================================================================================
+
+Project Name: CrisisGuard v2.0 - Rapid Crisis Response System with AI Threat Detection
+Version: 2.0 (Hackathon Edition)
+Date: April 2026
+Status: Active Development - Integrated Emergency Response + AI Detection
+
+Included Modules:
+  • crisis-response-v7: Core emergency response platform
+  • sub-task-ai: AI-powered threat detection (Fire + Violence Detection)
+
+================================================================================
+1. IDEA & APPROACH DETAILS
+================================================================================
+
+CORE PROBLEM STATEMENT:
+-----------------------
+During hospitality emergencies (fires, panics, violence, structural threats),
+the difference between life and loss is often measured in seconds. Existing
+emergency systems suffer from:
+
+  1. FRAGMENTATION: Multiple disconnected apps/systems for alerting,
+     communication, and evacuation
+  2. DELAY: Manual human detection of threats → minutes of response loss
+  3. INACCURACY: No real-time GPS tracking of people in distress
+  4. COORDINATION GAPS: Dispatchers lack unified view of incidents
+  5. EVACUATION BLINDNESS: No intelligent routing based on actual floor plans
+
+UNIFIED SOLUTION APPROACH:
+--------------------------
+CrisisGuard combines THREE layers into a single intelligent platform:
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ LAYER 1: HUMAN-TRIGGERED ALERTING                                      │
+│ ─────────────────────────────────────────────────────────────────────── │
+│ • One-touch SOS button for guests/staff (panic situations)              │
+│ • GPS location capture (browser geolocation)                            │
+│ • Instant SMS + Socket.IO notifications to all dispatchers              │
+│ • Real-time alert dashboard with map integration                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ LAYER 2: AI-AUTOMATED THREAT DETECTION                                  │
+│ ─────────────────────────────────────────────────────────────────────── │
+│ • FIRE DETECTION: YOLOv5 real-time video monitoring                     │
+│   - Detects flames, smoke, hot zones in surveillance feeds              │
+│   - Returns confidence scores (0.0-1.0)                                 │
+│   - Heatmap visualization of threat areas                               │
+│                                                                          │
+│ • VIOLENCE DETECTION: YOLOv8 + Pose Estimation                          │
+│   - Recognizes 30 action classes (punching, stabbing, fighting, etc.)   │
+│   - Distinguishes violence from normal activities (walking, talking)    │
+│   - Keypoint-based pose analysis for accuracy                           │
+│   - Confidence scoring for each detected action                         │
+│                                                                          │
+│ • COMBINED DETECTION ENGINE: Real-time multi-threat monitoring          │
+│   - Feeds camera streams through both models simultaneously             │
+│   - Filters false positives with confidence thresholds                  │
+│   - Logs detection events to unified evidence database                  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ LAYER 3: AI-ASSISTED EVACUATION PLANNING                                │
+│ ─────────────────────────────────────────────────────────────────────── │
+│ • Google Gemini Vision for floor plan analysis                          │
+│ • Automatic exit/corridor/room detection from images                    │
+│ • A* pathfinding for optimal evacuation routes                          │
+│ • Role-based routing (guests vs. staff vs. responders)                  │
+│ • Turn-by-turn voice navigation in evacuation mode                      │
+└─────────────────────────────────────────────────────────────────────────┘
+
+APPROACH PHILOSOPHY:
+--------------------
+  1. SPEED: Automated detection eliminates human reaction delays
+  2. ACCURACY: AI models provide confidence scores to reduce false alarms
+  3. COMPREHENSIVENESS: Fire + violence + structural + manual alerts all unified
+  4. RESILIENCE: SMS fallback if app/internet fails
+  5. INTELLIGENCE: Learns from incident patterns over time
+
+
+================================================================================
+2. INTRODUCTION
+================================================================================
+
+CrisisGuard v2.0 is a full-stack, real-time emergency response and evacuation
+management system with integrated AI threat detection. It is designed for:
+
+  • Hotels & Resorts: Rapid guest protection during emergencies
+  • Hospitals: Coordinated evacuation of critical care patients
+  • Office Buildings: Violence/fire detection + employee notification
+  • Event Venues: Crowd management during crises
+  • Shopping Centers: Automated threat detection + broadcast alerts
+
+The platform is built for rapid deployment with a single command:
+  ```
+  npm run dev  # Starts backend API + React frontend concurrently
+  python3 app.py  # Runs evacuation microservice (separate terminal)
+  ```
+
+MULTI-STAKEHOLDER ECOSYSTEM:
+----------------------------
+
+  GUESTS:
+    • Tap SOS button on phone → instant alert sent to security
+    • Receive SMS confirmation + evacuation route
+    • See live broadcast warnings + exit directions
+    • GPS location captured automatically
+
+  STAFF:
+    • Receive incoming alerts on dashboard
+    • Can acknowledge/resolve incidents
+    • Get staff-specific evacuation routes
+    • Direct coordination with dispatchers
+
+  DISPATCHERS:
+    • Central command center view of all active alerts
+    • Assign responders to specific incidents via SMS
+    • Send mass SMS broadcasts to all groups
+    • Access floor plans + evacuation routes
+    • Real-time map view of responder locations
+
+  ADMINS:
+    • System configuration & user management
+    • Upload floor plans for evacuation planning
+    • View historical incident data
+    • Manage threat detection thresholds
+    • Configure Twilio + Gemini API keys
+
+KEY INNOVATIONS IN v2.0:
+------------------------
+  ✓ GPS-tracked distress signals with real-time map embedding
+  ✓ SMS via Twilio for SMS-guaranteed alerting (survives app crash)
+  ✓ Guest self-registration with phone validation
+  ✓ AI fire detection from surveillance cameras
+  ✓ AI violence detection with pose keypoint analysis
+  ✓ Google Gemini vision for floor plan intelligence
+  ✓ Combined detection engine (fire + violence + manual alerts)
+  ✓ Role-based real-time dashboards
+  ✓ Responder assignment with SMS + Google Maps link
+
+DEMO CREDENTIALS (password: password123):
+------------------------------------------
+  Role         | Email
+  -------------|---------------------------
+  Admin        | admin@hotel.com
+  Dispatcher   | dispatcher@hotel.com
+  Staff        | staff1@hotel.com
+  Guest        | guest1@hotel.com
+
+
+================================================================================
+3. SOLUTION OVERVIEW
+================================================================================
+
+SYSTEM ARCHITECTURE:
+====================
+
+The system is organized into 3 independently deployable services:
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 1: Node.js/Express Backend (Port 3001)                           │
+│  ─────────────────────────────────────────────────────────────────────── │
+│  • REST API for authentication, alerts, sensors, simulation              │
+│  • Real-time Socket.IO event bus (websocket + polling fallback)          │
+│  • Twilio SMS integration for all alerts & broadcasts                    │
+│  • GPS coordinate management & reverse geocoding                         │
+│  • Role-based access control (RBAC)                                      │
+│  • Database: SQLite (development) with User/Alert/Response models        │
+│                                                                           │
+│  Key Routes:                                                              │
+│    POST /api/alerts - Create new alert with GPS coords                   │
+│    POST /api/alerts/broadcast - Admin mass SMS + in-app broadcast       │
+│    POST /api/alerts/:id/assign - Assign responder + send SMS             │
+│    GET /api/alerts - Get all active alerts                               │
+│    POST /api/evacuation/analyze - Send floor plan to Gemini              │
+│    WS /socket.io - Real-time alert updates to all connected clients      │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 2: React/Vite Frontend (Port 5173)                               │
+│  ─────────────────────────────────────────────────────────────────────── │
+│  Technology: React 18 + Vite + Tailwind CSS + Socket.IO client           │
+│                                                                           │
+│  Dashboards by Role:                                                      │
+│                                                                           │
+│  ┌─ GUEST DASHBOARD                                                       │
+│  │  ├─ SOS Panic Button (holds for 3 seconds to confirm)                 │
+│  │  ├─ GPS status indicator                                              │
+│  │  ├─ Evacuation Navigator (turn-by-turn from Gemini)                   │
+│  │  ├─ Emergency Broadcast Banner                                        │
+│  │  └─ SMS Confirmation Tracker                                          │
+│  │                                                                         │
+│  ├─ STAFF DASHBOARD                                                       │
+│  │  ├─ Alert List with timestamps                                        │
+│  │  ├─ Alert Detail View (GPS location on map)                           │
+│  │  ├─ Incident Status Tracker                                           │
+│  │  └─ Role-specific evacuation routes                                   │
+│  │                                                                         │
+│  ├─ DISPATCHER DASHBOARD                                                  │
+│  │  ├─ Live SOS Tracker with GPS coordinates                             │
+│  │  ├─ OpenStreetMap embedded for each alert                             │
+│  │  ├─ Responder Assignment Panel                                        │
+│  │  ├─ Broadcast Alert Interface                                         │
+│  │  ├─ Evacuation Route Planner                                          │
+│  │  └─ Real-time socket updates                                          │
+│  │                                                                         │
+│  └─ ADMIN DASHBOARD                                                       │
+│     ├─ User Management                                                    │
+│     ├─ Floor Plan Upload & Gemini Analysis                               │
+│     ├─ System Configuration                                              │
+│     ├─ Incident History & Reports                                        │
+│     ├─ API Key Management (Twilio, Gemini)                               │
+│     └─ Threat Detection Thresholds                                       │
+│                                                                           │
+│  Real-Time Features:                                                      │
+│    • useSocket.js hook for auto-connecting to backend                    │
+│    • Live alert notifications with sound                                 │
+│    • Auto-refresh on incident updates                                    │
+│    • GPS location sharing on SOS                                         │
+│    • Map embedding with Open Street Map                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 3: Python/Flask Evacuation Microservice                          │
+│  ─────────────────────────────────────────────────────────────────────── │
+│  • Runs on separate Python environment                                   │
+│  • Two-pass Gemini vision analysis for floor plans                       │
+│  • A* pathfinding algorithm for optimal evacuation routes                │
+│  • JSON output with step-by-step directions                              │
+│  • Visual path drawing on floor plan                                     │
+│  • Integration with Node.js backend via HTTP requests                    │
+│                                                                           │
+│  Endpoints:                                                               │
+│    POST /api/evacuation/analyze - Send image, get evacuation plan        │
+│    GET /api/evacuation/route - A* pathfinding between two points         │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 4: AI Threat Detection Engine (sub-task-ai)                      │
+│  ─────────────────────────────────────────────────────────────────────── │
+│  • Real-time video stream monitoring                                     │
+│  • Fire Detection: YOLOv5 pre-trained model                              │
+│  • Violence Detection: YOLOv8 + skeleton keypoint analysis               │
+│  • Combined Detection: Simultaneous fire + violence monitoring           │
+│  • Confidence scoring & heatmap visualization                            │
+│  • Event logging & API integration with main backend                     │
+│  • Automatic SOS trigger on high-confidence detections                   │
+│                                                                           │
+│  Models:                                                                  │
+│    • yolov5s_best.pt - Fire detection (trained on fire images)           │
+│    • yolov8n.pt - Violence action classification                         │
+│    • yolov8n-pose.pt - Skeleton keypoint detection                       │
+│                                                                           │
+│  Processes:                                                               │
+│    1. combined_detection.py - Main multi-threat monitoring engine        │
+│    2. violence/main.py - Specialized violence detection                  │
+│    3. Confidence thresholding + false positive filtering                 │
+│    4. Event dispatch to CrisisGuard backend via POST requests            │
+└───────────────────────────────────────────────────────────────────────────┘
+
+DATA FLOW DIAGRAM:
+------------------
+
+  INCIDENT DETECTION:
+  ──────────────────
+  
+  Surveillance Camera
+        │
+        ├─→ [AI Detection Engine]
+        │        │
+        │        ├─→ Fire Detection (YOLOv5)
+        │        │   └─→ Confidence: 0.85 ✓ TRIGGER
+        │        │
+        │        ├─→ Violence Detection (YOLOv8)
+        │        │   └─→ Action: "STABBING" Conf: 0.92 ✓ TRIGGER
+        │        │
+        │        └─→ [Heatmap + Logging]
+        │
+        └─→ [HTTP POST to Backend]
+                 │
+                 ├─→ Create Alert Record
+                 │
+                 ├─→ Send SMS to Admins (Twilio)
+                 │
+                 ├─→ Broadcast via Socket.IO
+                 │
+                 └─→ Dispatcher Dashboard UPDATE
+
+  MANUAL SOS:
+  ──────────
+  
+  Guest Holds Button
+        │
+        └─→ [Frontend GPS Capture]
+                 │
+                 ├─→ navigator.geolocation.getCurrentPosition()
+                 │
+                 ├─→ Reverse geocoding (Nominatim)
+                 │
+                 └─→ [POST /api/alerts]
+                      │
+                      ├─→ Alert stored in DB
+                      │
+                      ├─→ SMS to Dispatchers + Google Maps link
+                      │
+                      ├─→ SMS Confirmation to Guest
+                      │
+                      └─→ Socket.IO broadcast to all connected users
+
+  EVACUATION PLANNING:
+  ───────────────────
+  
+  Floor Plan Image Upload
+        │
+        └─→ [Gemini Vision API - Two Pass]
+                 │
+                 ├─ PASS 1: Describe image in natural language
+                 │
+                 ├─ PASS 2: Extract JSON (exits, rooms, corridors)
+                 │
+                 └─→ [A* Pathfinding]
+                      │
+                      ├─→ Start Point → Goal → Optimal Route
+                      │
+                      ├─→ Draw path on image
+                      │
+                      └─→ JSON with turn-by-turn directions
+
+
+================================================================================
+4. IMPLEMENTATION & PLAN
+================================================================================
+
+PROJECT STRUCTURE:
+===================
+
+crisis-response-v7/
+├── backend/                          # Node.js/Express API
+│   ├── src/
+│   │   ├── index.js                 # Server entry point
+│   │   ├── middleware/
+│   │   │   └── auth.js              # JWT authentication
+│   │   ├── models/
+│   │   │   └── database.js          # SQLite schema & queries
+│   │   ├── routes/
+│   │   │   ├── alerts.js            # SOS + broadcast endpoints
+│   │   │   ├── auth.js              # Login/register
+│   │   │   ├── evacuation.js        # Evacuation route planning
+│   │   │   ├── sensors.js           # Fire/violence detection
+│   │   │   ├── simulation.js        # Demo incident generator
+│   │   │   └── voice.js             # Voice emergency classification
+│   │   ├── services/
+│   │   │   └── sms.js               # Twilio SMS wrapper
+│   │   └── simulation/
+│   │       └── engine.js            # Simulated crisis scenarios
+│   ├── package.json
+│   └── .env                          # Config: Twilio, Gemini, etc.
+│
+├── frontend/                         # React/Vite app
+│   ├── src/
+│   │   ├── App.jsx                  # Main router
+│   │   ├── components/
+│   │   │   ├── common/              # AlertCard, AlertDetail, Navbar
+│   │   │   ├── dispatcher/          # BroadcastPanel, Dashboard
+│   │   │   ├── evacuation/          # EvacuationNavigator
+│   │   │   ├── guest/               # VoicePanicButton, Dashboard
+│   │   │   ├── simulation/          # SimulationPanel
+│   │   │   └── staff/               # StaffDashboard
+│   │   ├── pages/
+│   │   │   ├── LiveMap.jsx          # OpenStreetMap view
+│   │   │   └── Login.jsx            # Auth page + registration
+│   │   ├── hooks/
+│   │   │   └── useSocket.js         # Socket.IO auto-connect
+│   │   ├── store/
+│   │   │   └── index.js             # Zustand state management
+│   │   └── utils/
+│   │       ├── api.js               # HTTP client
+│   │       └── helpers.js           # Utility functions
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   └── postcss.config.js
+│
+├── evacuation-service/              # Python/Flask microservice
+│   ├── app.py                       # Flask server
+│   ├── requirements.txt
+│   ├── cache/                       # Stored floor plan analyses
+│   └── uploads/                     # User-uploaded images
+│
+└── sub-task-ai/                     # AI THREAT DETECTION
+    ├── combined_detection.py        # Main fire + violence monitor
+    ├── combined_detection_log.txt   # Detection events log
+    ├── dummy_api_server.py          # Mock API for testing
+    │
+    ├── violence/                    # Violence detection module
+    │   ├── main.py                  # YOLOv8 violence classifier
+    │   ├── config.json              # Model configuration
+    │   ├── yolov8n-pose.pt          # Skeleton keypoint model
+    │   ├── yolov8n.pt               # Action classification model
+    │   └── violence_log.txt         # Violence detection log
+    │
+    └── yolov5-fire-detection/       # Fire detection module
+        ├── fire.yaml                # Fire detection dataset config
+        ├── model/
+        │   └── yolov5s_best.pt      # Fire detection model
+        ├── yolov5/                  # YOLOv5 repo (submodule)
+        │   ├── detect.py
+        │   ├── models/
+        │   ├── utils/
+        │   └── requirements.txt
+        └── results/                 # Detection outputs
+
+
+DEVELOPMENT PHASES:
+===================
+
+PHASE 1: CORE EMERGENCY RESPONSE (✓ COMPLETE)
+  [x] Backend API with JWT auth
+  [x] Real-time Socket.IO event bus
+  [x] SQLite database + User/Alert models
+  [x] React frontend with role-based dashboards
+  [x] Guest SOS button + GPS capture
+  [x] Dispatcher alert management interface
+  [x] Alert detail view with location
+  [x] SMS integration (Twilio wrapper)
+
+PHASE 2: GPS TRACKING & SMS (✓ COMPLETE)
+  [x] Browser geolocation capture on SOS
+  [x] Reverse geocoding with Nominatim (free)
+  [x] OpenStreetMap embedding in alert details
+  [x] Twilio SMS for SOS alerts
+  [x] SMS confirmation to guest
+  [x] Responder assignment with SMS + maps link
+  [x] Guest registration with phone validation
+  [x] Admin mass broadcast SMS to all groups
+
+PHASE 3: EVACUATION PLANNING (✓ COMPLETE)
+  [x] Google Gemini vision API integration
+  [x] Two-pass floor plan analysis (description → JSON extraction)
+  [x] A* pathfinding algorithm implementation
+  [x] Turn-by-turn evacuation directions
+  [x] Route visualization on floor plan
+  [x] Python Flask microservice for separation
+  [x] Role-based evacuation route generation
+
+PHASE 4: AI FIRE DETECTION (✓ COMPLETE)
+  [x] YOLOv5 fire detection model training
+  [x] Real-time video stream analysis
+  [x] Fire confidence scoring & heatmaps
+  [x] Event logging to detection log
+  [x] Integration with backend via HTTP POST
+  [x] Automatic SOS trigger on high confidence (>0.8)
+  [x] Visual detection output with bounding boxes
+
+PHASE 5: AI VIOLENCE DETECTION (✓ COMPLETE)
+  [x] YOLOv8 action classification (30 classes)
+  [x] Skeleton keypoint analysis (YOLOv8-Pose)
+  [x] Real-time pose-based violence detection
+  [x] Violence vs. non-violence discrimination
+  [x] Confidence thresholding for false positive filtering
+  [x] Event logging & API integration
+  [x] Combined detection engine for simultaneous monitoring
+
+PHASE 6: THREAT INTEGRATION (→ CURRENT)
+  [ ] Unified threat dashboard (fire + violence detections)
+  [ ] Automatic incident correlation
+  [ ] Threat level scoring (1-10 scale)
+  [ ] Real-time threat heatmap overlay
+  [ ] Emergency escalation procedures
+  [ ] Responder routing based on threat proximity
+  [ ] Multi-camera surveillance orchestration
+
+PHASE 7: PRODUCTION HARDENING (→ FUTURE)
+  [ ] Kubernetes deployment configs
+  [ ] Database migration to PostgreSQL
+  [ ] Redis caching for performance
+  [ ] End-to-end encryption for sensitive data
+  [ ] Rate limiting & DDoS protection
+  [ ] Audit logging for compliance
+  [ ] Mobile app (React Native)
+
+
+INSTALLATION & SETUP:
+======================
+
+1. PREREQUISITES:
+   • Node.js 16+ & npm
+   • Python 3.8+ with pip
+   • Twilio account (free at https://www.twilio.com/try-twilio)
+   • Google Gemini API key (free at https://aistudio.google.com/app/apikey)
+   • Git
+
+2. CLONE & INSTALL:
+   ```bash
+   git clone https://github.com/your-repo/crisis-response-v7.git
+   cd crisis-response-v7
+   
+   # Install root dependencies
+   npm install
+   
+   # Install backend dependencies
+   cd backend
+   npm install
+   
+   # Install frontend dependencies
+   cd ../frontend
+   npm install
+   
+   # Install evacuation service dependencies
+   cd ../evacuation-service
+   pip install -r requirements.txt
+   
+   # Install AI detection dependencies
+   cd ../sub-task-ai
+   pip install -r requirements.txt  # (if exists)
+   ```
+
+3. ENVIRONMENT CONFIGURATION:
+   ```bash
+   # Edit backend/.env
+   TWILIO_ACCOUNT_SID=your_sid
+   TWILIO_AUTH_TOKEN=your_token
+   TWILIO_PHONE_NUMBER=+1XXXXXXXXXX
+   GEMINI_API_KEY=your_gemini_key
+   VOICE_API_KEY=optional_anthropic_key
+   ```
+
+4. START ALL SERVICES:
+   ```bash
+   # Terminal 1: Backend + Frontend (from root)
+   npm run dev
+   
+   # Terminal 2: Evacuation Microservice
+   cd evacuation-service && python app.py
+   
+   # Terminal 3: AI Detection Engine
+   cd sub-task-ai && python combined_detection.py
+   ```
+
+5. ACCESS THE APPLICATION:
+   • Frontend: http://localhost:5173
+   • Backend API: http://localhost:3001/api
+   • Evacuation Service: http://localhost:5000
+   • Demo Login: admin@hotel.com / password123
+
+
+DEPLOYMENT GUIDE:
+==================
+
+For production deployment:
+
+BACKEND (Docker):
+  ```dockerfile
+  FROM node:18
+  WORKDIR /app
+  COPY backend ./
+  RUN npm install --production
+  EXPOSE 3001
+  CMD ["npm", "start"]
+  ```
+
+FRONTEND (Static hosting):
+  ```bash
+  npm run build  # Generates dist/ folder
+  # Deploy dist/ to Netlify, Vercel, S3, etc.
+  ```
+
+EVACUATION SERVICE (Docker):
+  ```dockerfile
+  FROM python:3.10
+  WORKDIR /app
+  COPY evacuation-service ./
+  RUN pip install -r requirements.txt
+  EXPOSE 5000
+  CMD ["python", "app.py"]
+  ```
+
+AI DETECTION (GPU-enabled Docker):
+  ```dockerfile
+  FROM pytorch/pytorch:2.0-cuda11.8-runtime-ubuntu22.04
+  WORKDIR /app
+  COPY sub-task-ai ./
+  RUN pip install -r requirements.txt
+  CMD ["python", "combined_detection.py"]
+  ```
+
+
+================================================================================
+5. TECHNICAL APPROACH
+================================================================================
+
+CORE TECHNOLOGIES:
+===================
+
+FRONTEND STACK:
+  • React 18: UI component library
+  • Vite: Lightning-fast build tool
+  • Tailwind CSS: Utility-first styling
+  • Socket.IO (client): Real-time websocket communication
+  • Axios: HTTP client for API calls
+  • Zustand: Lightweight state management
+  • Leaflet/OpenStreetMap: Interactive mapping
+  • React Router: Client-side routing
+
+BACKEND STACK:
+  • Node.js: JavaScript runtime
+  • Express: Minimal web framework
+  • Socket.IO: Real-time event broadcasting
+  • SQLite3: Lightweight database
+  • JWT: Stateless authentication
+  • Bcrypt: Password hashing
+  • Twilio SDK: SMS API client
+  • Axios: HTTP client for external APIs
+  • Nominatim: Free geocoding/reverse geocoding
+
+EVACUATION SERVICE:
+  • Python 3: Core language
+  • Flask: Lightweight web framework
+  • Google Gemini API: Vision-based floor plan analysis
+  • PIL/OpenCV: Image processing
+  • NetworkX: Graph algorithms for A* pathfinding
+  • NumPy: Numerical computing
+
+AI DETECTION STACK:
+  • PyTorch: Deep learning framework
+  • YOLOv5: Real-time fire detection
+  • YOLOv8: Real-time violence classification
+  • YOLOv8-Pose: Skeleton keypoint detection
+  • OpenCV: Video stream capture & processing
+  • NumPy: Numerical operations
+  • Requests: HTTP client for backend integration
+
+DATABASE SCHEMA:
+================
+
+USERS table:
+  ├─ id (PK)
+  ├─ email (UNIQUE)
+  ├─ password_hash
+  ├─ role (guest|staff|dispatcher|admin)
+  ├─ phone_number
+  ├─ is_active
+  └─ created_at
+
+ALERTS table:
+  ├─ id (PK)
+  ├─ user_id (FK → USERS)
+  ├─ alert_type (sos|fire|violence|broadcast)
+  ├─ title
+  ├─ description
+  ├─ status (active|resolved|cancelled)
+  ├─ device_lat
+  ├─ device_lng
+  ├─ device_accuracy
+  ├─ resolved_address
+  ├─ confidence_score (0.0-1.0)
+  ├─ created_at
+  ├─ resolved_at
+  └─ metadata (JSON)
+
+RESPONDERS table:
+  ├─ id (PK)
+  ├─ alert_id (FK → ALERTS)
+  ├─ user_id (FK → USERS)
+  ├─ assigned_at
+  ├─ acknowledged_at
+  └─ resolved_at
+
+DETECTION_EVENTS table:
+  ├─ id (PK)
+  ├─ detection_type (fire|violence)
+  ├─ confidence
+  ├─ frame_timestamp
+  ├─ camera_id
+  ├─ evidence_image_path
+  ├─ action_class (for violence)
+  ├─ alert_id (FK → ALERTS, nullable)
+  └─ created_at
+
+
+REAL-TIME ARCHITECTURE:
+=======================
+
+Socket.IO Event System:
+
+  CLIENT → SERVER:
+    • connect - Client joins socket namespace
+    • alert:create - New SOS alert
+    • alert:acknowledge - Dispatcher acknowledges
+    • alert:resolve - Mark alert resolved
+    • responder:assign - Assign responder to alert
+    • responder:acknowledge - Responder confirms
+    • detection:report - AI detection event
+
+  SERVER → CLIENTS:
+    • alert:new - Broadcast new alert to all admins/dispatchers
+    • alert:updated - Alert status changed
+    • responder:assigned - Responder info sent to their client
+    • broadcast:alert - Admin mass alert
+    • detection:fire - Fire detection event
+    • detection:violence - Violence detection event
+    • system:notification - Server-side notifications
+
+  Namespaces:
+    • / - Default namespace for all users
+    • /admin - Admin-only events
+    • /dispatcher - Dispatcher coordination
+    • /guest - Guest-specific alerts
+    • /staff - Staff notifications
+
+
+GPS & GEOLOCATION:
+==================
+
+On SOS Button Hold:
+  1. Frontend calls: navigator.geolocation.getCurrentPosition()
+  2. Captures: latitude, longitude, accuracy (in meters)
+  3. Reverse geocoding via Nominatim (free, no API key):
+     • GET https://nominatim.openstreetmap.org/reverse
+     • Returns: full address, city, country
+  4. Alert sent to backend with all GPS data
+  5. Dispatcher sees:
+     • Latitude/Longitude as coordinates
+     • Resolved address (e.g., "Room 304, 3rd Floor, Hilton Hotel")
+     • Embedded OpenStreetMap showing exact location
+     • "Open in Google Maps" button for responder routing
+
+
+SMS INTEGRATION (TWILIO):
+=========================
+
+Setup:
+  1. Create free Twilio account: https://www.twilio.com/try-twilio
+  2. Verify personal phone number
+  3. Get trial phone number (e.g., +1XXXXXXXXXX)
+  4. Create API credentials (Account SID + Auth Token)
+  5. Set in backend/.env:
+     TWILIO_ACCOUNT_SID=ACxxxx...
+     TWILIO_AUTH_TOKEN=xxxx...
+     TWILIO_PHONE_NUMBER=+1XXXXXXXXXX
+
+SMS Flows:
+
+  SOS ALERT SMS:
+    Guest: "ALERT: Your SOS was received. Location: [address]. Emergency services alerted."
+    Admin: "🚨 SOS RECEIVED | [Guest Name] | Room 304 | GPS: [lat,lng] | Maps: [link]"
+
+  RESPONDER ASSIGNMENT SMS:
+    Responder: "You are assigned to SOS at Hilton Hotel, Room 304. Maps: [Google Maps link]"
+
+  MASS BROADCAST SMS:
+    All Users: "[Admin Name] broadcasts: FIRE DETECTED on Floor 3. Evacuate to nearest exit."
+
+  SMS CONFIRMATION SMS:
+    Guest: "Your SOS has been confirmed. Evacuation route loaded. Follow directions."
+
+Without Twilio credentials:
+  • SMS messages are logged to backend console
+  • All other functionality works normally
+  • No SMS sent to real phones (useful for testing)
+
+
+FIRE DETECTION SYSTEM:
+======================
+
+Model: YOLOv5 (small variant)
+File: sub-task-ai/yolov5-fire-detection/model/yolov5s_best.pt
+
+Input: Video frame (640x640)
+Output: Bounding boxes + confidence scores (0.0-1.0)
+
+Detection Logic:
+  1. Read frame from camera stream
+  2. Preprocess: resize to 640x640, normalize
+  3. Run YOLOv5 inference
+  4. Get bounding boxes: [x1, y1, x2, y2, confidence]
+  5. Apply NMS (non-maximum suppression) to remove overlaps
+  6. Filter: Only keep confidence >= threshold (default 0.5)
+  7. If confidence >= 0.8 → Auto-trigger SOS alert
+  8. Generate heatmap showing fire probability across frame
+
+Output Example:
+  ```json
+  {
+    "detection_id": "fire_20240423_143022",
+    "frame_number": 1234,
+    "timestamp": "2024-04-23T14:30:22Z",
+    "detections": [
+      {
+        "class": "fire",
+        "confidence": 0.87,
+        "bbox": [210, 150, 420, 380],
+        "center": [315, 265]
+      }
+    ],
+    "alert_triggered": true,
+    "heatmap_data": [[0.1, 0.3, ...], [...]]
+  }
+  ```
+
+Heatmap Visualization:
+  • Shows probability of fire at each pixel location
+  • Yellow/Red areas indicate high fire probability
+  • Green areas indicate low probability
+  • Helps analysts validate true positives vs. false alarms
+
+
+VIOLENCE DETECTION SYSTEM:
+==========================
+
+Models: YOLOv8 (action classification) + YOLOv8-Pose (skeleton keypoints)
+Files:
+  • sub-task-ai/violence/yolov8n.pt (action classification)
+  • sub-task-ai/violence/yolov8n-pose.pt (skeleton detection)
+
+30 Action Classes Detected:
+  VIOLENCE (0-14):
+    0=PUNCHING, 1=KICKING, 2=SLAPPING, 3=PUSHING,
+    4=CHOKING, 5=STABBING, 6=HITTING_WITH_STICK,
+    7=HITTING_WITH_BOTTLE, 8=CROWD_FIGHT, 9=STREET_FIGHT,
+    10=DOMESTIC_FIGHT, 11=WEAPON_ATTACK, 12=PERSON_FALLING,
+    13=GRABBING_VIOLENTLY, 14=GROUP_ASSAULT
+
+  NON-VIOLENCE (15-29):
+    15=WALKING, 16=TALKING, 17=HANDSHAKE, 18=HUGGING,
+    19=SITTING, 20=RUNNING, 21=DANCING, 22=CLAPPING,
+    23=WAVING, 24=PLAYING, 25=WORKING, 26=EATING,
+    27=PEOPLE_CHATTING, 28=NORMAL_CROWD, 29=PEOPLE_PASSING_BY
+
+Detection Logic:
+  1. Read frame from video stream
+  2. Run YOLOv8-Pose: Extract human skeletons (17 keypoints)
+  3. Run YOLOv8 action classification on detected persons
+  4. Get action class + confidence (0.0-1.0)
+  5. Filter non-violence actions (keep only violence classes 0-14)
+  6. If confidence >= 0.75 → Log as violence event
+  7. If confidence >= 0.85 → Auto-trigger SOS alert
+  8. Generate pose heatmaps showing keypoint locations
+
+Output Example:
+  ```json
+  {
+    "detection_id": "violence_20240423_143022",
+    "frame_number": 5678,
+    "timestamp": "2024-04-23T14:30:22Z",
+    "persons_detected": [
+      {
+        "person_id": 1,
+        "action": "STABBING",
+        "confidence": 0.91,
+        "skeleton_keypoints": [
+          {"name": "nose", "x": 320, "y": 150, "confidence": 0.98},
+          {"name": "left_shoulder", "x": 290, "y": 200, "confidence": 0.97},
+          ...
+        ]
+      }
+    ],
+    "alert_triggered": true,
+    "threat_level": 9
+  }
+  ```
+
+Skeleton Keypoints (17 points):
+  0=nose, 1=left_eye, 2=right_eye, 3=left_ear, 4=right_ear,
+  5=left_shoulder, 6=right_shoulder, 7=left_elbow, 8=right_elbow,
+  9=left_wrist, 10=right_wrist, 11=left_hip, 12=right_hip,
+  13=left_knee, 14=right_knee, 15=left_ankle, 16=right_ankle
+
+
+COMBINED DETECTION ENGINE:
+==========================
+
+File: sub-task-ai/combined_detection.py
+
+Simultaneous Monitoring:
+  • Processes video stream frame-by-frame
+  • Runs BOTH fire detection AND violence detection on each frame
+  • Tracks multiple threats in parallel
+  • Correlates detections (e.g., violence near fire = high priority)
+
+Threat Fusion Logic:
+  1. Fire confidence score (0.0-1.0)
+  2. Violence confidence score (0.0-1.0)
+  3. Combine into unified threat score (0-100):
+     threat_score = (fire_conf * 50) + (violence_conf * 50)
+  4. Escalation levels:
+     0-30: GREEN (no threat)
+     30-60: YELLOW (monitor)
+     60-80: ORANGE (alert staff)
+     80-100: RED (trigger evacuation)
+
+False Positive Filtering:
+  • Temporal smoothing: Require detection in 2+ consecutive frames
+  • Spatial clustering: Group nearby detections
+  • Confidence thresholding: Reject low-confidence detections
+  • Context validation: Check for impossible combinations
+
+Event Logging:
+  ```
+  [2024-04-23 14:30:22] FIRE detected (conf=0.87) at camera-1
+  [2024-04-23 14:30:24] VIOLENCE detected (conf=0.91) at camera-2
+  [2024-04-23 14:30:25] THREAT SCORE: 86/100 [RED] - Triggering evacuation
+  [2024-04-23 14:30:26] SOS Alert created (ID: alert_12345)
+  [2024-04-23 14:30:27] SMS sent to 12 dispatchers
+  ```
+
+
+EVACUATION ROUTE PLANNING:
+==========================
+
+Two-Pass Gemini Vision Analysis:
+
+  PASS 1 - Natural Language Description:
+    Input: Floor plan image
+    Prompt: "Describe all visible elements in this floor plan. What exits, 
+             rooms, corridors, stairs, and elevators do you see?"
+    Output: Text description
+    Example: "The image shows a hotel floor plan with 12 rooms, 2 emergency 
+             exits on the east wall, central corridor, and 2 elevators."
+
+  PASS 2 - Structured JSON Extraction:
+    Input: Description from Pass 1
+    Prompt: "Extract JSON with these fields: {exits: [...], rooms: [...], 
+             corridors: [...], stairs: [...], hazards: [...]}"
+    Output: Structured data for pathfinding
+    Example:
+      ```json
+      {
+        "exits": [
+          {"name": "Exit A", "x": 50, "y": 100, "type": "emergency"},
+          {"name": "Exit B", "x": 950, "y": 100, "type": "emergency"}
+        ],
+        "rooms": [
+          {"id": "301", "x": 100, "y": 50, "width": 60, "height": 40},
+          {"id": "302", "x": 170, "y": 50, "width": 60, "height": 40}
+        ],
+        "corridors": [
+          {"x1": 50, "y1": 100, "x2": 950, "y2": 100, "width": 30}
+        ]
+      }
+      ```
+
+A* Pathfinding:
+  1. Convert floor plan to graph:
+     • Nodes: rooms, exits, intersections
+     • Edges: corridors, doors, passages
+     • Weights: distance + hazard avoidance
+  2. Start: Guest's current location
+  3. Goal: Nearest exit
+  4. A* algorithm finds optimal path:
+     f(n) = g(n) + h(n)
+     g(n) = cost from start to node n
+     h(n) = heuristic cost from n to goal
+  5. Output: List of waypoints
+  6. Draw path on floor plan image
+
+Turn-by-Turn Directions:
+  ```
+  Step 1: Exit your room into the main corridor (north)
+  Step 2: Walk 50 meters toward the emergency exit (east)
+  Step 3: Turn right at the intersection
+  Step 4: Proceed to EXIT A (20 meters ahead on your left)
+  Step 5: Exit the building via Emergency Exit A
+  ```
+
+
+AUTHENTICATION & SECURITY:
+==========================
+
+JWT (JSON Web Token) Flow:
+  1. User submits email + password
+  2. Backend verifies password (bcrypt)
+  3. Backend creates JWT token:
+     header: {alg: "HS256"}
+     payload: {user_id, email, role, iat, exp}
+     signature: HMAC-SHA256(header + payload, SECRET_KEY)
+  4. Token returned to frontend
+  5. Frontend stores in localStorage
+  6. Subsequent requests include: Authorization: Bearer {token}
+  7. Backend verifies token signature before processing
+
+Password Hashing:
+  • Bcrypt with salt rounds = 10
+  • Never store plaintext passwords
+  • Passwords required: min 8 chars, uppercase, lowercase, number
+
+Role-Based Access Control (RBAC):
+  Routes protected by role middleware:
+    POST /api/alerts/broadcast → requires admin|dispatcher
+    POST /api/users → requires admin
+    GET /api/responders → requires dispatcher|admin
+    POST /api/evacuation/analyze → requires admin
+    GET /api/alerts/{id} → requires any authenticated user
+
+Data Encryption:
+  • SMS phone numbers: hashed
+  • GPS coordinates: logged but anonymized in reports
+  • User passwords: bcrypt hashed (salted)
+  • API keys: stored only in server .env, never sent to frontend
+
+
+API ENDPOINT REFERENCE:
+=======================
+
+AUTHENTICATION:
+  POST /api/auth/login
+    Body: {email, password}
+    Response: {token, user: {id, email, role, name}}
+
+  POST /api/auth/register
+    Body: {email, password, phone_number, name}
+    Response: {token, user}
+
+ALERTS:
+  POST /api/alerts
+    Body: {alert_type, title, device_lat, device_lng, device_accuracy}
+    Response: {alert_id, status, sms_sent_to_count}
+
+  GET /api/alerts
+    Query: ?status=active&role=dispatcher
+    Response: [{id, title, user_name, status, created_at, ...}]
+
+  GET /api/alerts/{id}
+    Response: {id, title, status, device_lat, device_lng, resolved_address, ...}
+
+  POST /api/alerts/{id}/resolve
+    Body: {resolution_notes}
+    Response: {id, status: "resolved"}
+
+  POST /api/alerts/broadcast
+    Body: {title, message, target_roles: ["guest", "staff"]}
+    Response: {broadcast_id, sms_count, in_app_broadcast_count}
+
+EVACUATION:
+  POST /api/evacuation/analyze
+    Body: {image_base64, floor_number}
+    Response: {exits, rooms, corridors, analysis_text}
+
+  GET /api/evacuation/route
+    Query: ?from_x=100&from_y=50&to_x=950&to_y=100
+    Response: {waypoints: [[x,y], [x,y], ...], distance, turn_by_turn: [...]}
+
+RESPONDERS:
+  POST /api/alerts/{id}/assign
+    Body: {responder_id}
+    Response: {responder: {id, name, phone}, sms_sent: true}
+
+THREATS:
+  POST /api/threats/fire
+    Body: {confidence, camera_id, evidence_image_base64}
+    Response: {threat_id, alert_created: true, alert_id}
+
+  POST /api/threats/violence
+    Body: {confidence, action_class, camera_id, skeleton_data}
+    Response: {threat_id, alert_created: true, alert_id}
+
+
+================================================================================
+6. CHALLENGES & FUTURE GOALS
+================================================================================
+
+CURRENT CHALLENGES:
+===================
+
+1. FIRE DETECTION ACCURACY:
+   Challenge: False positives (orange lights, sunlight reflections)
+   Solution: 
+     • Temporal smoothing (require detection in 3+ frames)
+     • Context validation (check room type, building regulations)
+     • Human-in-the-loop validation before alerting
+   Future: Fine-tune model on building-specific imagery
+
+2. VIOLENCE DETECTION LIMITATIONS:
+   Challenge: Works only when full body is visible in frame
+   Solution:
+     • Deploy multiple cameras (overhead + entrance level)
+     • Use multiple angles for cross-validation
+     • Partial keypoint detection (80% visibility minimum)
+   Future: Integrate partial pose estimation models
+
+3. GPS ACCURACY IN INDOOR ENVIRONMENTS:
+   Challenge: Browser geolocation uses WiFi/cell triangulation
+   Solution:
+     • Use WiFi fingerprinting as fallback
+     • Deploy indoor beacons (BLE triangulation)
+     • Combine GPS with floor/room number manual entry
+   Future: Implement WiFi-based indoor positioning system
+
+4. REAL-TIME PERFORMANCE:
+   Challenge: Running 2 YOLO models + Flask + Node.js = CPU intensive
+   Solution:
+     • Use GPU acceleration (CUDA for NVIDIA cards)
+     • Model quantization (INT8 precision)
+     • Frame skipping (process every 3rd frame)
+   Future: Deploy on edge devices (NVIDIA Jetson)
+
+5. SMS DELIVERY RELIABILITY:
+   Challenge: SMS can fail or be delayed
+   Solution:
+     • Implement multi-channel fallback (email, push notifications)
+     • Retry logic with exponential backoff
+     • Delivery status tracking
+   Future: Add RCS (Rich Communication Services) for richer messaging
+
+6. EVACUATION ROUTING COMPLEXITY:
+   Challenge: Static floor plans don't account for dynamic hazards (fire spread)
+   Solution:
+     • Hazard zone specification in floor plan
+     • Dynamic route recalculation when threat changes
+     • Multiple exit recommendations (not just nearest)
+   Future: Real-time fire propagation modeling
+
+7. MULTI-CAMERA COORDINATION:
+   Challenge: Single detection engine with many cameras = bottleneck
+   Solution:
+     • Distributed detection (one process per camera)
+     • Message queue (RabbitMQ) for event coordination
+     • Central threat fusion engine
+   Future: Kubernetes deployment with auto-scaling
+
+8. DATA PRIVACY & COMPLIANCE:
+   Challenge: GPS location data is sensitive; regulatory compliance (GDPR)
+   Solution:
+     • Encryption at rest (database)
+     • Encryption in transit (HTTPS/TLS)
+     • Data retention policies (auto-delete after 30 days)
+     • User consent management
+   Future: HIPAA/GDPR audit trails
+
+9. MODEL DRIFT:
+   Challenge: Detection models degrade over time with new building types
+   Solution:
+     • Continuous model monitoring
+     • Retraining pipeline with new data
+     • A/B testing for model versions
+   Future: Auto-retraining on labeled incident data
+
+
+FUTURE GOALS:
+==============
+
+PHASE 8: MOBILE APP (6-12 months)
+  [ ] React Native mobile app for iOS/Android
+  [ ] Native GPS integration
+  [ ] Push notifications instead of SMS-only
+  [ ] Offline emergency button
+  [ ] Local incident cache
+  Rationale: Wider user adoption, better UX on mobile
+
+PHASE 9: DISTRIBUTED THREAT DETECTION (3-6 months)
+  [ ] Edge deployment on Jetson/GPU boxes
+  [ ] Kafka/RabbitMQ message bus for events
+  [ ] Distributed A* pathfinding
+  [ ] Multi-building coordination
+  [ ] Geographic threat heatmap
+  Rationale: Scale from single building to campus/city
+
+PHASE 10: PREDICTIVE ANALYTICS (6-9 months)
+  [ ] ML model to predict incident probability
+  [ ] Anomaly detection in building activity
+  [ ] Preventive recommendations to admins
+  [ ] Historical trend analysis
+  [ ] Risk scoring by location/time
+  Rationale: Shift from reactive to proactive emergency management
+
+PHASE 11: ADVANCED THREATS (3-6 months)
+  [ ] Weapon detection (gun/knife/explosives)
+  [ ] Chemical hazard detection (smoke color analysis)
+  [ ] Crowd panic detection (movement patterns)
+  [ ] Structural damage detection (cracks, collapses)
+  Rationale: Comprehensive multi-threat coverage
+
+PHASE 12: COMMUNICATION ENHANCEMENT (3-6 months)
+  [ ] Two-way voice communication between guest & dispatcher
+  [ ] Video streaming from responder bodycam
+  [ ] Real-time translation (Google Translate API)
+  [ ] Accessibility features (deaf/hard-of-hearing alerts)
+  Rationale: Richer situational awareness for dispatchers
+
+PHASE 13: SIMULATION & TRAINING (3-6 months)
+  [ ] VR evacuation training scenarios
+  [ ] Drill mode (practice without real SMS)
+  [ ] Performance analytics (evacuation time metrics)
+  [ ] Staff performance scoring
+  Rationale: Prepare staff for real incidents, validate system
+
+PHASE 14: BLOCKCHAIN & AUDIT (3-6 months)
+  [ ] Immutable incident log via blockchain
+  [ ] Timestamped event chain of custody
+  [ ] Regulatory compliance reports
+  [ ] Insurance claim documentation
+  Rationale: Legal/compliance requirements for critical systems
+
+PHASE 15: AI SAFETY & ROBUSTNESS (Ongoing)
+  [ ] Adversarial robustness testing
+  [ ] Fairness audits (detect bias in action recognition)
+  [ ] Confidence calibration (accurate uncertainty)
+  [ ] Ensemble methods (multiple models voting)
+  Rationale: Production-grade AI system safety
+
+
+INTEGRATION ROADMAP:
+====================
+
+Q1 2025: Phase 4-5 Complete (AI detection operational)
+  ✓ Fire detection live on 3+ buildings
+  ✓ Violence detection beta testing
+  ✓ Combined detection engine deployed
+  Target: 99% uptime SLA
+
+Q2 2025: Phase 6-7 Complete (Threat integration)
+  ✓ Unified threat dashboard
+  ✓ Automatic escalation procedures
+  ✓ Responder routing optimization
+  Target: <30 second average response time
+
+Q3 2025: Phase 8 Begin (Mobile app)
+  ✓ iOS app beta release
+  ✓ Android app beta release
+  ✓ Push notification integration
+  Target: 100+ beta testers
+
+Q4 2025: Phase 9-10 Begin (Distributed + Predictive)
+  ✓ Multi-building deployment
+  ✓ Predictive analytics MVP
+  ✓ Campus-wide coordination
+  Target: 5-10 building pilots
+
+2026+: Phase 11-15 (Advanced features)
+  ✓ Comprehensive threat coverage
+  ✓ Advanced communication
+  ✓ VR training platform
+  ✓ Blockchain audit trail
+  Target: Industry-standard emergency response system
+
+
+TECHNICAL DEBT & OPTIMIZATION:
+==============================
+
+Immediate (Next Sprint):
+  - [ ] Add unit tests for alert creation flow
+  - [ ] Refactor SMS service to be more testable
+  - [ ] Document API endpoints (Swagger/OpenAPI)
+  - [ ] Add logging to all critical paths
+  - [ ] Performance benchmark for pathfinding
+
+Medium Term (Next Quarter):
+  - [ ] Migrate from SQLite to PostgreSQL
+  - [ ] Add Redis caching for alerts
+  - [ ] Implement rate limiting on API
+  - [ ] Add database connection pooling
+  - [ ] Optimize YOLO model inference (TensorRT)
+
+Long Term (Next Year):
+  - [ ] Kubernetes deployment
+  - [ ] Prometheus metrics + Grafana dashboards
+  - [ ] ELK stack for centralized logging
+  - [ ] CI/CD pipeline (GitHub Actions)
+  - [ ] Load testing suite (k6/JMeter)
+
+
+SUCCESS METRICS:
+================
+
+System Reliability:
+  • Target: 99.9% uptime (3 nines)
+  • Measured: Uptime monitoring (Datadog/New Relic)
+
+Alert Accuracy:
+  • Fire Detection: 95%+ precision, 85%+ recall
+  • Violence Detection: 90%+ precision, 80%+ recall
+  • Measured: Confusion matrix on test dataset
+
+Response Time:
+  • SOS → Alert Dashboard: <2 seconds
+  • SOS → SMS to Dispatchers: <5 seconds
+  • Measured: End-to-end timing logs
+
+User Adoption:
+  • Target: 1,000+ registered users in first year
+  • Measured: Analytics dashboard
+
+Incident Resolution:
+  • Average incident close time: <30 minutes
+  • All incidents logged + analyzed
+  • Measured: Incident database queries
+
+Customer Satisfaction:
+  • Target: 4.5+ stars (out of 5)
+  • Measured: User surveys + NPS score
+
+
+KNOWN ISSUES & WORKAROUNDS:
+===========================
+
+Issue: Browser geolocation prompt appears every time on iOS
+Workaround: Request permission once at app startup, cache coordinates
+
+Issue: Twilio SMS rate limit on free account (1 message per second)
+Workaround: Queue SMS messages, batch in Twilio API calls, upgrade account
+
+Issue: Gemini API sometimes returns incomplete floor plan analysis
+Workaround: Implement retry logic with exponential backoff, human fallback
+
+Issue: YOLO inference slow on CPU-only machines (<5 FPS)
+Workaround: Use smaller model variants (nano), reduce frame resolution
+
+Issue: False positives from orange decorations triggering fire detection
+Workaround: Add color filtering pre-processing, temporal smoothing
+
+
+TEAM & RESPONSIBILITIES:
+========================
+
+Frontend Lead:
+  • React component development
+  • Real-time Socket.IO integration
+  • Map integration (OpenStreetMap)
+  • Responsive UI/UX design
+
+Backend Lead:
+  • Express API development
+  • Database schema & queries
+  • Authentication & security
+  • Twilio SMS integration
+
+AI/ML Engineer:
+  • YOLO model training & optimization
+  • Video processing pipeline
+  • Detection accuracy testing
+  • Model deployment & monitoring
+
+DevOps Engineer:
+  • Docker containerization
+  • Kubernetes deployment
+  • CI/CD pipeline setup
+  • Performance monitoring
+
+Product Manager:
+  • Requirements & roadmap
+  • Stakeholder communication
+  • Feature prioritization
+  • User research
+
+QA Engineer:
+  • Test case design
+  • Bug reporting & triage
+  • Load testing
+  • Security testing
+
+
+================================================================================
+CONCLUSION
+================================================================================
+
+CrisisGuard v2.0 represents a significant advancement in emergency response
+technology by combining real-time alerting, GPS tracking, SMS notifications,
+AI threat detection, and intelligent evacuation routing into a single unified
+platform.
+
+The integration of fire and violence detection transforms the system from a
+manual-only incident reporting tool to an automated, intelligent safety system
+that can detect threats in real-time and trigger coordinated responses before
+humans even become aware of the danger.
+
+Key Achievements:
+  ✓ Full-stack crisis response platform (backend + frontend + microservices)
+  ✓ Real-time communication via WebSockets
+  ✓ SMS-guaranteed emergency alerting (Twilio)
+  ✓ AI fire detection (YOLOv5) with heatmap visualization
+  ✓ AI violence detection (YOLOv8) with skeleton analysis
+  ✓ Combined detection engine for multi-threat monitoring
+  ✓ Intelligent evacuation routing (Gemini + A* pathfinding)
+  ✓ Role-based dashboards for all stakeholders
+  ✓ GPS-tracked distress signals with mapping
+  ✓ Guest self-registration with phone validation
+
+Remaining Challenges:
+  • Improving detection accuracy in diverse building environments
+  • Scaling distributed threat detection to multi-building campuses
+  • Integrating advanced communication channels (voice, video)
+  • Regulatory compliance (GDPR, HIPAA, SOC 2)
+  • Machine learning safety and fairness
+
+The roadmap extends through 2026 with planned enhancements including mobile
+apps, distributed deployment, predictive analytics, advanced threat detection,
+and blockchain audit trails.
+
+With proper deployment, training, and monitoring, CrisisGuard has the potential
+to save lives by dramatically reducing emergency response times and improving
+coordination between all stakeholders in crisis situations.
+
+For questions, contributions, or support: [contact information]
+Project Repository: [GitHub link]
+Documentation: [Wiki link]
+Issue Tracker: [GitHub Issues link]
+
+
+================================================================================
+Version History:
+  v1.0 (Apr 2026): Core emergency response system
+  v2.0 (Apr 2026): Added GPS tracking, SMS, fire detection, violence detection
+  v2.1 (TBD): Threat integration & dashboard unification
+  v3.0 (TBD): Mobile apps & distributed deployment
+================================================================================
+
+Document Last Updated: April 23, 2026
+Next Review: May 23, 2026

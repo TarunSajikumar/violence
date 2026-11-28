@@ -1,0 +1,204 @@
+﻿2026-04-23 02:10:00,846 - Started recording: violence_recording_20260423_021000.avi
+2026-04-23 02:10:01,361 - Violence detected: ['KICKING', 'DOMESTIC_FIGHT', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], confidence: 100.0%
+2026-04-23 02:10:02,687 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'CROWD_FIGHT', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:10:04,690 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'KICKING', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:10:07,961 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'KICKING', 'CROWD_FIGHT', 'CHOKING', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:10:10,687 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:10:10,937 - Stopped recording
+2026-04-23 02:10:12,799 - Started recording: violence_recording_20260423_021012.avi
+2026-04-23 02:10:13,307 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:10:22,802 - Stopped recording
+2026-04-23 02:10:31,899 - Started recording: violence_recording_20260423_021031.avi
+2026-04-23 02:10:32,405 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'DOMESTIC_FIGHT', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:10:40,937 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'DOMESTIC_FIGHT', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:10:41,943 - Stopped recording
+2026-04-23 02:10:51,279 - Started recording: violence_recording_20260423_021051.avi
+2026-04-23 02:10:51,780 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'CROWD_FIGHT', 'CHOKING', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:10:54,042 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:10:57,196 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:11:00,443 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'DOMESTIC_FIGHT', 'CHOKING', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:11:01,338 - Stopped recording
+2026-04-23 02:11:05,454 - Started recording: violence_recording_20260423_021105.avi
+2026-04-23 02:11:05,963 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'CHOKING'], confidence: 100.0%
+2026-04-23 02:11:12,696 - Violence detected: ['GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'CROWD_FIGHT', 'CHOKING', 'SLAPPING', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:11:15,555 - Stopped recording
+2026-04-23 02:11:22,294 - Started recording: violence_recording_20260423_021122.avi
+2026-04-23 02:11:22,805 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:11:29,315 - Violence detected: ['PUNCHING', 'DOMESTIC_FIGHT', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], confidence: 100.0%
+2026-04-23 02:11:30,903 - Violence detected: ['PUNCHING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:11:32,310 - Stopped recording
+2026-04-23 02:13:12,330 - Started recording: violence_recording_20260423_021312.avi
+2026-04-23 02:13:12,832 - Violence detected: ['GRABBING_VIOLENTLY', 'PUNCHING', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:13:22,362 - Stopped recording
+2026-04-23 02:13:42,935 - Started recording: violence_recording_20260423_021342.avi
+2026-04-23 02:13:43,439 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'KICKING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:13:45,617 - Violence detected: ['CROWD_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:13:47,717 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:13:51,250 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:13:52,976 - Stopped recording
+2026-04-23 02:14:05,735 - Started recording: violence_recording_20260423_021405.avi
+2026-04-23 02:14:06,239 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:14:14,328 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:14:15,836 - Stopped recording
+2026-04-23 02:14:15,837 - Started recording: violence_recording_20260423_021415.avi
+2026-04-23 02:14:15,837 - Violence detected: ['GRABBING_VIOLENTLY', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:14:25,860 - Stopped recording
+2026-04-23 02:14:26,263 - Started recording: violence_recording_20260423_021426.avi
+2026-04-23 02:14:26,773 - Violence detected: ['CROWD_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:14:28,305 - Violence detected: ['GRABBING_VIOLENTLY', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:14:36,344 - Stopped recording
+2026-04-23 02:14:36,872 - Started recording: violence_recording_20260423_021436.avi
+2026-04-23 02:14:37,380 - Violence detected: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:14:46,014 - Violence detected: ['GRABBING_VIOLENTLY', 'GROUP_ASSAULT', 'PUNCHING', 'SLAPPING'], confidence: 100.0%
+2026-04-23 02:14:46,883 - Stopped recording
+2026-04-23 02:14:49,182 - Started recording: violence_recording_20260423_021449.avi
+2026-04-23 02:14:49,182 - Violence detected: ['CROWD_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:14:59,302 - Stopped recording
+2026-04-23 02:15:14,188 - Started recording: violence_recording_20260423_021514.avi
+2026-04-23 02:15:14,701 - Violence detected: ['CROWD_FIGHT', 'GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:15:17,552 - Violence detected: ['GROUP_ASSAULT', 'CHOKING', 'PUNCHING', 'SLAPPING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:36:41,710 - Started recording: violence_recording_20260423_023641.avi
+2026-04-23 02:37:26,531 - Started recording: violence_recording_20260423_023726.avi
+2026-04-23 02:38:18,825 - Started recording: violence_recording_20260423_023818.avi
+2026-04-23 02:39:34,409 - Started recording: violence_recording_20260423_023934.avi
+2026-04-23 02:42:05,025 - Started recording: violence_recording_20260423_024205.avi
+2026-04-23 02:42:05,531 - Violence: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:06,949 - Violence: ['WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:08,951 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:11,524 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:13,143 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:15,305 - Stopped recording
+2026-04-23 02:42:15,614 - Started recording: violence_recording_20260423_024215.avi
+2026-04-23 02:42:15,614 - Violence: ['GROUP_ASSAULT', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE', 'GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:18,366 - Violence: ['GRABBING_VIOLENTLY', 'WEAPON_ATTACK', 'SLAPPING', 'CROWD_FIGHT', 'GROUP_ASSAULT'], Weapons: ['KNIFE', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:20,053 - Violence: ['GRABBING_VIOLENTLY', 'WEAPON_ATTACK', 'SLAPPING', 'CROWD_FIGHT', 'GROUP_ASSAULT'], Weapons: ['KNIFE', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:22,097 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:24,622 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE', 'KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:25,655 - Stopped recording
+2026-04-23 02:42:26,211 - Started recording: violence_recording_20260423_024226.avi
+2026-04-23 02:42:26,211 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:28,327 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:42:31,258 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE', 'KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:32,769 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:34,925 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:36,354 - Stopped recording
+2026-04-23 02:42:37,060 - Started recording: violence_recording_20260423_024237.avi
+2026-04-23 02:42:37,576 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:39,187 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE', 'KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:41,343 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'KNIFE', 'KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:43,998 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['GUN'], Confidence: 100.0%
+2026-04-23 02:42:45,800 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:47,085 - Stopped recording
+2026-04-23 02:42:48,154 - Started recording: violence_recording_20260423_024248.avi
+2026-04-23 02:42:48,155 - Violence: ['DOMESTIC_FIGHT', 'GROUP_ASSAULT', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY'], Weapons: ['KNIFE'], Confidence: 100.0%
+2026-04-23 02:42:54,247 - Violence: ['CHOKING', 'SLAPPING', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:42:56,023 - Violence: ['CHOKING', 'SLAPPING', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:42:58,052 - Violence: ['DOMESTIC_FIGHT', 'SLAPPING', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:42:58,263 - Stopped recording
+2026-04-23 02:43:00,250 - Started recording: violence_recording_20260423_024300.avi
+2026-04-23 02:43:00,759 - Violence: ['GRABBING_VIOLENTLY', 'SLAPPING', 'CROWD_FIGHT', 'GROUP_ASSAULT', 'CHOKING'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:43:02,454 - Violence: ['CHOKING', 'SLAPPING', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:43:05,169 - Violence: ['SLAPPING', 'HITTING_WITH_BOTTLE'], Weapons: ['BOTTLE'], Confidence: 100.0%
+2026-04-23 02:43:10,663 - Stopped recording
+2026-04-23 02:43:10,664 - Started recording: violence_recording_20260423_024310.avi
+2026-04-23 02:43:11,170 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: ['GUN'], Confidence: 100.0%
+2026-04-23 02:43:12,553 - Violence: ['SLAPPING', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: [], Confidence: 100.0%
+2026-04-23 02:43:14,842 - Violence: ['SLAPPING', 'WEAPON_ATTACK', 'GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], Weapons: ['GUN'], Confidence: 100.0%
+2026-04-23 02:43:17,362 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:43:19,018 - Violence: ['GRABBING_VIOLENTLY', 'WEAPON_ATTACK', 'SLAPPING', 'GROUP_ASSAULT', 'CHOKING'], Weapons: ['KNIFE', 'GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:43:20,693 - Stopped recording
+2026-04-23 02:43:21,370 - Started recording: violence_recording_20260423_024321.avi
+2026-04-23 02:43:21,371 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['GUN', 'GUN'], Confidence: 100.0%
+2026-04-23 02:43:23,765 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['KNIFE', 'GUN'], Confidence: 100.0%
+2026-04-23 02:43:25,347 - Violence: ['SLAPPING', 'WEAPON_ATTACK'], Weapons: ['GUN'], Confidence: 100.0%
+2026-04-23 02:43:54,609 - Started recording: violence_recording_20260423_024354.avi
+2026-04-23 02:43:55,119 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'CROWD_FIGHT', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:43:58,525 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:04,650 - Stopped recording
+2026-04-23 02:44:06,495 - Started recording: violence_recording_20260423_024406.avi
+2026-04-23 02:44:07,009 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'CROWD_FIGHT', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:09,883 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'KICKING', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:13,979 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:15,592 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:16,572 - Stopped recording
+2026-04-23 02:44:18,894 - Started recording: violence_recording_20260423_024418.avi
+2026-04-23 02:44:19,395 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:21,352 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:23,871 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'KICKING', 'CROWD_FIGHT', 'GROUP_ASSAULT'], confidence: 100.0%
+2026-04-23 02:44:27,226 - Violence detected: ['GRABBING_VIOLENTLY', 'SLAPPING', 'KICKING', 'CROWD_FIGHT', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:29,005 - Stopped recording
+2026-04-23 02:44:35,505 - Started recording: violence_recording_20260423_024435.avi
+2026-04-23 02:44:36,011 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT', 'KICKING', 'GRABBING_VIOLENTLY'], confidence: 100.0%
+2026-04-23 02:44:41,875 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:44,495 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'CROWD_FIGHT', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:45,552 - Stopped recording
+2026-04-23 02:44:49,978 - Started recording: violence_recording_20260423_024449.avi
+2026-04-23 02:44:50,493 - Violence detected: ['CHOKING', 'GRABBING_VIOLENTLY', 'SLAPPING', 'GROUP_ASSAULT', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:44:53,121 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT', 'GRABBING_VIOLENTLY', 'PUNCHING'], confidence: 100.0%
+2026-04-23 02:48:24,843 - Started recording: violence_recording_20260423_024824.avi
+2026-04-23 02:48:25,356 - Violence detected: ['GRABBING_VIOLENTLY', 'GROUP_ASSAULT'], confidence: 100.0%
+2026-04-23 02:48:34,853 - Stopped recording
+2026-04-23 02:52:21,812 - Started recording: violence_recording_20260423_025221.avi
+2026-04-23 02:52:22,322 - Violence detected: ['CROWD_FIGHT', 'GROUP_ASSAULT'], confidence: 100.0%, hands: 8
+2026-04-23 02:52:24,575 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 6
+2026-04-23 02:52:26,791 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 3
+2026-04-23 02:52:29,581 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 4
+2026-04-23 02:52:31,229 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT'], confidence: 100.0%, hands: 9
+2026-04-23 02:52:31,930 - Stopped recording
+2026-04-23 02:52:33,523 - Started recording: violence_recording_20260423_025233.avi
+2026-04-23 02:52:33,523 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 16
+2026-04-23 02:52:36,254 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 2
+2026-04-23 02:52:37,858 - Violence detected: ['SLAPPING'], confidence: 100.0%, hands: 6
+2026-04-23 02:52:40,159 - Violence detected: ['SLAPPING', 'GROUP_ASSAULT'], confidence: 100.0%, hands: 6
+2026-04-23 02:54:53,766 - Violence: ['CROWD_FIGHT'], Confidence: 80%
+2026-04-23 02:54:57,372 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:00,978 - Violence: ['CROWD_FIGHT', 'PUNCHING', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:03,424 - Violence: ['CROWD_FIGHT', 'PUNCHING'], Confidence: 100%
+2026-04-23 02:55:08,197 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:15,284 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:21,898 - Violence: ['CROWD_FIGHT', 'PUNCHING', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:23,483 - Violence: ['CROWD_FIGHT', 'PUNCHING', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:26,038 - Violence: ['PUNCHING', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:28,572 - Violence: ['CROWD_FIGHT', 'PUNCHING'], Confidence: 100%
+2026-04-23 02:55:30,156 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:32,183 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:55:34,753 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:36,298 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:55:38,513 - Violence: ['CROWD_FIGHT'], Confidence: 80%
+2026-04-23 02:55:41,400 - Violence: ['CROWD_FIGHT'], Confidence: 80%
+2026-04-23 02:55:44,725 - Violence: ['CROWD_FIGHT', 'PUNCHING'], Confidence: 100%
+2026-04-23 02:56:37,630 - Violence: ['CROWD_FIGHT'], Confidence: 80%
+2026-04-23 02:56:51,181 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:56:57,098 - Violence: ['SLAPPING'], Confidence: 80%
+2026-04-23 02:57:03,319 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:57:04,957 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:57:08,618 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:11,676 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:21,154 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:24,037 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:57:27,899 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:30,865 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:33,776 - Violence: ['CROWD_FIGHT', 'SLAPPING', 'PUNCHING'], Confidence: 100%
+2026-04-23 02:57:40,276 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:57:41,808 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:57:44,161 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 02:57:46,864 - Violence: ['SLAPPING', 'PUNCHING'], Confidence: 100%
+2026-04-23 02:57:51,958 - Violence: ['SLAPPING'], Confidence: 80%
+2026-04-23 02:57:57,238 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:58:08,608 - Violence: ['CROWD_FIGHT'], Confidence: 80%
+2026-04-23 02:58:15,627 - Violence: ['SLAPPING'], Confidence: 80%
+2026-04-23 02:58:17,349 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:58:33,928 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:58:36,493 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 02:58:40,311 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 03:23:05,861 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:15,673 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:30,453 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 03:23:34,196 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:37,184 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:39,676 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:50,333 - Violence: ['SLAPPING'], Confidence: 100%
+2026-04-23 03:23:59,139 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 03:24:01,699 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 03:42:27,740 - Violence: ['CROWD_FIGHT', 'SLAPPING'], Confidence: 100%
+2026-04-23 03:42:36,175 - Violence: ['SLAPPING'], Confidence: 80%

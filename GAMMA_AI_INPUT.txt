@@ -1,0 +1,95 @@
+Create a professional presentation for the following project:
+
+PROJECT NAME: CrisisGuard v2.0 — AI-Powered Emergency Response System
+
+OVERVIEW:
+CrisisGuard v2.0 is a real-time emergency response platform built for hotels, hospitals, campuses, and public venues. It combines a web application with an AI-based threat detection engine to give security teams instant awareness and control during any crisis — fire, violence, or human distress.
+
+---
+
+SLIDE 1 — INTRODUCTION
+CrisisGuard v2.0 is a smart safety system with three core capabilities:
+- Humans can trigger a GPS-tracked SOS alert from any device
+- AI cameras automatically detect fire and violence in real time
+- AI generates evacuation routes from building floor plans
+All alerts instantly reach the right people via dashboard + SMS.
+
+---
+
+SLIDE 2 — THE PROBLEM
+- Security teams have no single system that combines human alerts + AI detection + evacuation guidance
+- SOS alerts lack precise location — dispatchers waste time locating the victim
+- Camera feeds are watched manually — threats are missed or noticed too late
+- During emergencies, staff don't know the safest exit route
+
+---
+
+SLIDE 3 — OUR SOLUTION
+CrisisGuard solves this with 3 integrated layers:
+- Layer 1: Guest presses SOS → GPS location captured → SMS sent to all dispatchers instantly
+- Layer 2: AI monitors camera feeds 24/7 → detects fire and violence → saves photo + video evidence → sends alert
+- Layer 3: Security uploads floor plan → AI identifies exits and rooms → generates turn-by-turn evacuation steps for any location
+
+---
+
+SLIDE 4 — KEY FEATURES
+- GPS-Tracked SOS: Exact device location + address sent with every alert
+- Twilio SMS Alerts: Real SMS to admins, dispatchers, and responders automatically
+- AI Violence Detection: Detects punching, kicking, crowd fights using YOLOv8 + motion analysis
+- AI Fire Detection: Custom-trained YOLOv5 model detects fire and flames from camera feed
+- Auto Evidence Capture: Saves snapshot + 5-second video clip when threat is confirmed
+- Smart Evacuation Routes: Gemini AI reads floor plan image and gives step-by-step exit instructions
+- Live Dashboard: Role-based views for Guest, Staff, Dispatcher, and Admin
+- Mass Broadcast: Admin sends one SMS blast to all staff groups at once
+
+---
+
+SLIDE 5 — HOW IT WORKS
+SOS Flow:
+Guest holds SOS button → GPS captured → Alert created → Socket.io updates all dashboards → SMS sent to dispatchers → Confirmation SMS sent to guest
+
+AI Detection Flow:
+Camera feed → Fire + Violence AI models run every frame → If threat detected for 7+ continuous seconds → Evidence saved → Alert sent to security dashboard
+
+Evacuation Flow:
+Floor plan image uploaded → Gemini AI identifies exits, rooms, corridors → Dispatcher inputs user location + danger zone → AI returns primary route, alternate route, safety tips, and assembly point
+
+---
+
+SLIDE 6 — TECH STACK
+- Frontend: React, Vite, Tailwind CSS
+- Backend: Node.js, Express, Socket.io, SQLite
+- SMS: Twilio API
+- AI Detection: Python, YOLOv8n (violence), YOLOv5s custom-trained (fire), OpenCV, PyTorch
+- Evacuation AI: Google Gemini (vision model), Flask, A* pathfinding
+- Maps: OpenStreetMap + Nominatim geocoding
+
+---
+
+SLIDE 7 — USER ROLES
+- Guest: Triggers SOS, receives SMS confirmation
+- Staff: Views alerts on dashboard
+- Dispatcher: Assigns responders, views GPS map, manages alerts
+- Admin: Sends mass broadcasts, manages all users and settings
+
+---
+
+SLIDE 8 — CHALLENGES & SOLUTIONS
+- False AI alerts → Solved with 7-second sustained detection rule before any alert fires
+- Gemini API limits → Solved with 5-model fallback chain + 48-hour response cache
+- Indoor GPS inaccuracy → Stored accuracy value + reverse-geocoded address shown to dispatcher
+- Library compatibility bug in YOLOv5 → Fixed with a runtime code patch
+
+---
+
+SLIDE 9 — FUTURE GOALS
+- Connect AI camera alerts directly into the main dispatcher dashboard
+- Support multiple cameras simultaneously
+- Add mobile app for responders with push notifications
+- Show evacuation route drawn on the actual floor plan image
+- Auto-generate incident reports (PDF) for compliance and insurance
+
+---
+
+SLIDE 10 — SUMMARY
+CrisisGuard v2.0 brings together human reporting, AI surveillance, and smart evacuation into one unified system. It ensures no threat goes unnoticed, every alert reaches the right person instantly, and every occupant has a clear path to safety.

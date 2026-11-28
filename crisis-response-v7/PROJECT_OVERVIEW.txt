@@ -1,0 +1,495 @@
+================================================================================
+  CRISISGUARD v2.0 — PROJECT OVERVIEW & DOCUMENTATION
+  Real-Time Emergency Response & Smart Evacuation System
+================================================================================
+  Date: April 2026
+  Version: 2.0 (Hackathon Edition)
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. IDEA & APPROACH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CORE IDEA:
+----------
+In emergency situations — fires, panics, or structural threats — the difference
+between life and loss is often just seconds. Existing emergency response tools
+are fragmented: one app for alerting, another for communication, and none that
+intelligently guide people out of the building based on the actual floor layout.
+
+CrisisGuard addresses this by combining real-time SOS alerting, GPS tracking,
+Twilio SMS notifications, AI-powered floor plan analysis, and automated
+evacuation routing into a single unified platform.
+
+APPROACH:
+---------
+The approach is built on three pillars:
+
+  1. INSTANT ALERTING — Any guest or staff member can trigger an SOS with one
+     hold of a button. The system captures their live GPS location, reverse-
+     geocodes it, and simultaneously notifies all dispatchers and admins via
+     in-app real-time events (Socket.IO) AND SMS (Twilio).
+
+  2. AI-DRIVEN EVACUATION — An administrator uploads a floor plan image. A
+     Python/Flask microservice sends it to Google Gemini's vision model, which
+     identifies exits, rooms, corridors, and zones. From that analysis, the
+     system generates turn-by-turn evacuation routes for any given location and
+     danger type — all from a simple image, no special CAD files required.
+
+  3. ROLE-BASED COORDINATION — The platform differentiates between guests,
+     staff, dispatchers, and admins. Each role sees a tailored dashboard:
+     guests have an SOS button and evacuation navigator; dispatchers see live
+     alerts and can assign responders; admins can broadcast mass alerts to all
+     users via SMS and in-app notifications.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. INTRODUCTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CrisisGuard v2.0 is a full-stack, real-time emergency response and evacuation
+management system designed for hotels, hospitals, office buildings, or any
+multi-floor venue. It enables rapid incident reporting, dispatcher coordination,
+responder assignment, mass broadcast alerts, and AI-guided evacuation — all from
+a single web interface accessible on any device.
+
+The platform is built for hackathon-speed deployment: a single "npm run dev"
+command boots both the backend API server and the React frontend. The evacuation
+microservice runs separately as a Python Flask application.
+
+KEY USE CASES:
+--------------
+  - A hotel guest feels unsafe → holds the SOS button → security desk and
+    admin instantly receive an alert with the guest's GPS location and room
+    number, plus an SMS.
+
+  - A fire breaks out on Floor 3 → admin uploads the floor plan and triggers
+    evacuation mode → all guests and staff receive turn-by-turn exit routes
+    tailored to their current location.
+
+  - A dispatcher needs to warn everyone in the building → uses the Broadcast
+    panel → a single action sends an in-app notification and SMS to every
+    registered user simultaneously.
+
+  - A responder is assigned to an incident → they immediately receive an SMS
+    with a Google Maps link to the exact GPS coordinates of the emergency.
+
+DEMO ACCOUNTS (password: password123 for all):
+----------------------------------------------
+  Role         | Email
+  -------------|-----------------------------
+  Admin        | admin@hotel.com
+  Dispatcher   | dispatcher@hotel.com
+  Staff        | staff1@hotel.com
+  Guest        | guest1@hotel.com
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. SOLUTION OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The solution is divided into three independently running services:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 1: Node.js / Express Backend  (Port 3001)                          │
+│  ─────────────────────────────────────────────────────────────────────────  │
+│  • REST API for authentication, alerts, sensors, simulation, voice & evac   │
+│  • Real-time event bus via Socket.IO (websocket + polling fallback)          │
+│  • Twilio SMS integration (SOS alerts, confirmations, responder dispatch,   │
+│    mass broadcasts)                                                          │
+│  • SQLite database via sql.js (GPS columns, broadcasts table, users)        │
+│  • JWT-based authentication with role-based access control                  │
+│  • Optional Anthropic AI voice emergency classification                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 2: React / Vite Frontend  (Port 5173)                              │
+│  ─────────────────────────────────────────────────────────────────────────  │
+│  • Role-aware SPA: different dashboards for guest/staff/dispatcher/admin    │
+│  • Guest Dashboard: GPS capture, SOS button (hold-to-trigger), evac routes │
+│  • Dispatcher Dashboard: live alert list, SOS tracker, broadcast panel      │
+│  • Admin Dashboard: user management, sensor simulation, mass broadcasts     │
+│  • Evacuation Navigator: floor plan viewer, AI route display, step-by-step  │
+│  • Live map via OpenStreetMap / Leaflet embedded in alert detail             │
+│  • Framer Motion animations, Zustand state management, Tailwind CSS         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SERVICE 3: Python / Flask Evacuation Microservice  (Port 5000)             │
+│  ─────────────────────────────────────────────────────────────────────────  │
+│  • Floor plan image upload and storage                                      │
+│  • Google Gemini vision analysis (2-pass: description → structured JSON)   │
+│  • Exit, room, corridor, zone identification from raw images                │
+│  • AI-generated turn-by-turn evacuation routes per location & danger type  │
+│  • Model fallback chain: tries Gemini models in order until one succeeds   │
+│  • 48-hour result caching to avoid redundant API calls                      │
+│  • Python PIL for image preprocessing (resize, RGB conversion)              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+FEATURE MATRIX:
+---------------
+  Feature                          | Implementation
+  ---------------------------------|-------------------------------------------
+  GPS-tracked SOS                  | navigator.geolocation → Nominatim geocode
+  Real-time alerts                 | Socket.IO rooms per role
+  Twilio SMS (SOS/broadcast/assign)| services/sms.js wrapper
+  Guest self-registration          | /api/auth/register with phone validation
+  Admin mass broadcast             | POST /api/alerts/broadcast + SMS blast
+  Floor plan AI analysis           | Gemini vision via Python Flask
+  Turn-by-turn evacuation routes   | Gemini prompt with floor plan image
+  Live map in alert detail         | OpenStreetMap iframe + Leaflet
+  Role-based dashboards            | React Router + Zustand auth store
+  Sensor simulation                | simulation/engine.js with node-cron
+  Voice emergency classification   | Anthropic Claude (keyword fallback)
+  Model fallback chain             | Tries 5 Gemini models automatically
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. IMPLEMENTATION & PLAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT STRUCTURE:
+------------------
+crisis-response-v7/
+├── package.json              ← Root: concurrently runs backend + frontend
+├── start.sh                  ← Shell script: installs & starts all 3 services
+├── README.md                 ← Quick start & feature reference
+│
+├── backend/                  ← Node.js / Express API
+│   ├── .env                  ← Twilio, Gemini, Anthropic API keys + DB path
+│   ├── package.json
+│   └── src/
+│       ├── index.js          ← Server entry: Express + Socket.IO setup
+│       ├── middleware/
+│       │   └── auth.js       ← JWT verification middleware
+│       ├── models/
+│       │   └── database.js   ← SQLite schema: users, alerts, responders,
+│       │                         alert_updates, broadcasts (+ GPS columns)
+│       ├── routes/
+│       │   ├── auth.js       ← Register (phone required), login, profile
+│       │   ├── alerts.js     ← CRUD alerts, GPS capture, broadcast, SMS
+│       │   ├── sensors.js    ← Sensor data endpoints
+│       │   ├── simulation.js ← Simulation control
+│       │   ├── voice.js      ← Voice AI classification (Anthropic)
+│       │   └── evacuation.js ← Proxy to Python evacuation service
+│       ├── services/
+│       │   └── sms.js        ← Twilio wrapper: SOS, confirm, assign, broadcast
+│       └── simulation/
+│           └── engine.js     ← Auto-generates sensor events via node-cron
+│
+├── frontend/                 ← React 18 + Vite + TailwindCSS
+│   ├── vite.config.js        ← Proxy /api → localhost:3001
+│   ├── tailwind.config.js
+│   ├── index.html
+│   └── src/
+│       ├── App.jsx           ← Router: role-based route protection
+│       ├── main.jsx
+│       ├── index.css
+│       ├── store/            ← Zustand: auth state, alert store
+│       ├── hooks/            ← useSocket, useAlerts, useGeolocation
+│       ├── utils/
+│       │   └── api.js        ← Axios wrappers: register(), broadcast(),
+│       │                         updatePhone(), alertApi.*
+│       ├── pages/
+│       │   └── Login.jsx     ← Login + Register tabs (phone field required)
+│       └── components/
+│           ├── common/
+│           │   └── AlertDetail.jsx   ← GPS block, embedded map, updates
+│           ├── guest/
+│           │   └── GuestDashboard.jsx  ← SOS hold button, GPS capture,
+│           │                               broadcast banner, evac routes
+│           ├── dispatcher/
+│           │   ├── DispatcherDashboard.jsx  ← Alert list, SOS tracker
+│           │   └── BroadcastPanel.jsx       ← Mass SMS broadcast UI
+│           ├── staff/
+│           ├── simulation/
+│           └── evacuation/
+│               ├── EvacuationNavigator.jsx   ← Floor plan viewer, route display
+│               └── EvacuationServicePanel.jsx ← Upload plan, trigger analysis
+│
+└── evacuation-service/       ← Python / Flask microservice
+    ├── .env                  ← GEMINI_API_KEY
+    ├── requirements.txt      ← flask, flask-cors, Pillow, google-genai, dotenv
+    ├── app.py                ← Main Flask app (upload, analyze, route, delete)
+    ├── uploads/              ← Stored floor plan images
+    └── cache/                ← 48h cached Gemini analysis results (JSON)
+
+SETUP STEPS:
+------------
+  Step 1 — Configure API keys in backend/.env:
+           TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER
+           GEMINI_API_KEY  (https://aistudio.google.com/app/apikey)
+           ANTHROPIC_API_KEY  (optional, for voice classification)
+
+  Step 2 — Configure Gemini key in evacuation-service/.env:
+           GEMINI_API_KEY=your_key_here
+
+  Step 3 — Install Python dependencies:
+           cd evacuation-service && pip install -r requirements.txt
+
+  Step 4 — Install Node.js dependencies and start:
+           npm install        (from project root)
+           npm run dev        (starts backend on :3001 + frontend on :5173)
+
+  Step 5 — Start Python evacuation service separately:
+           cd evacuation-service && python app.py
+
+  Step 6 — Open browser: http://localhost:5173
+           Login with any demo account (password: password123)
+
+API ENDPOINTS:
+--------------
+  Auth:
+    POST   /api/auth/register         Register user (phone required)
+    POST   /api/auth/login            Login → JWT token
+    PATCH  /api/auth/me/phone         Update phone / SMS opt-in
+
+  Alerts:
+    GET    /api/alerts                List alerts (role-filtered)
+    POST   /api/alerts                Create alert (+ GPS + SMS on SOS)
+    GET    /api/alerts/:id            Alert detail + updates + responders
+    PATCH  /api/alerts/:id/status     Update alert status
+    POST   /api/alerts/:id/responders Assign responder (triggers SMS)
+    POST   /api/alerts/:id/updates    Add note/update to alert
+    POST   /api/alerts/broadcast      Mass broadcast → SMS blast
+    GET    /api/alerts/broadcasts/history  Broadcast history
+
+  Evacuation (via backend proxy to Python service):
+    POST   /api/evacuation/upload-floor-plan   Upload + AI analyze
+    GET    /api/evacuation/floor-plans          List all floor plans
+    GET    /api/evacuation/floor-plan-image/:id Serve floor plan image
+    POST   /api/evacuation/get-evacuation-route Generate route (AI)
+    DELETE /api/evacuation/delete-floor-plan/:id Remove floor plan
+
+  Misc:
+    GET    /api/sensors                Sensor readings
+    GET    /api/simulation/*           Simulation controls
+    POST   /api/voice/classify         Voice emergency classification
+    GET    /health                     Backend health check
+
+SOCKET.IO EVENTS:
+-----------------
+  Client → Server:
+    guest:sos              Guest triggers panic/SOS button
+    alert:message          In-app chat message on an alert
+    responder:location     Responder broadcasts their GPS position
+    blueprint:updated      Admin signals floor plan update to all users
+    evacuation:alert       Staff/admin triggers evacuation mode
+
+  Server → Client:
+    alert:new              New alert created
+    alert:updated          Alert status changed
+    alert:responder_assigned Responder dispatched to alert
+    alert:update_added     Note added to alert
+    broadcast:alert        Mass broadcast from admin/dispatcher
+    evacuation:ready       Evacuation routes are available
+    evacuation:alert       Evacuation mode triggered
+    user:disconnected      User left the session
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. TECHNICAL APPROACH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACKEND — Node.js + Express + Socket.IO:
+-----------------------------------------
+  • Express serves all REST API routes. Each route module is independently
+    mounted at a path prefix (/api/auth, /api/alerts, etc.).
+
+  • Socket.IO is instantiated on the same HTTP server. On connection, users
+    are placed into role-based rooms (role:guest, role:staff, etc.) and a
+    personal room (user:<id>), enabling targeted broadcasts.
+
+  • JWT authentication is applied at two layers:
+    - REST: express middleware verifies Bearer token on every protected route.
+    - WebSocket: the handshake auth token is verified before connection.
+
+  • SQLite (via sql.js) stores all persistent data. The schema includes:
+    users, alerts, alert_updates, responders, broadcasts, sensors tables.
+    GPS columns (device_lat, device_lng, device_accuracy, resolved_address)
+    were added in v2.0 to support location-aware SOS.
+
+  • The SMS service (services/sms.js) wraps the Twilio SDK. If credentials
+    are missing, all SMS calls gracefully degrade to console.log() so the
+    app remains fully functional without a Twilio account.
+
+  • node-cron powers the simulation engine, auto-firing synthetic sensor
+    events at intervals to demonstrate live alert behavior during demos.
+
+FRONTEND — React 18 + Vite + TailwindCSS:
+-------------------------------------------
+  • Vite is the build tool and dev server, proxying /api requests to the
+    backend on port 3001 to avoid CORS issues during development.
+
+  • Zustand manages global state: the auth store holds the JWT token, user
+    profile, and role. The alert store caches the alert list.
+
+  • React Router v6 handles SPA routing with protected routes that redirect
+    unauthenticated users to login, and role-based route guards that redirect
+    users to their appropriate dashboard.
+
+  • Socket.IO client connects on login, subscribes to relevant events, and
+    triggers Zustand state updates or react-hot-toast notifications.
+
+  • Framer Motion is used for page transitions, alert card animations, and
+    the SOS hold-button press animation.
+
+  • The Evacuation Navigator (EvacuationNavigator.jsx) communicates with the
+    Python microservice through the backend proxy. It displays floor plan
+    images, overlays detected exits, and renders AI-generated route steps.
+
+  • Leaflet + react-leaflet renders the embedded OpenStreetMap in the alert
+    detail panel whenever GPS coordinates are available.
+
+EVACUATION SERVICE — Python + Flask + Gemini AI:
+-------------------------------------------------
+  • Flask serves the microservice API on port 5000 with CORS open for
+    all /api/* paths (development-only setting).
+
+  • Floor plan images are uploaded via multipart/form-data, resized to a
+    maximum of 1024×1024 pixels (using PIL/Pillow) to reduce API payload
+    size, then saved to the uploads/ directory.
+
+  • A two-phase Gemini vision call is made:
+    Phase 1 (Upload): The image + a structured JSON schema prompt are sent
+    to Gemini. It returns exit locations, room names, corridors, zones, and
+    a layout summary as JSON.
+    Phase 2 (Route): When a user requests an evacuation route, the same
+    image is sent again with a richer prompt including the user's location,
+    danger zone, and danger type. Gemini returns primary route steps,
+    alternate route, safety tips, urgency level, and a voice announcement.
+
+  • A model fallback chain tries Gemini models in this order:
+    gemini-2.0-flash → gemini-2.5-flash → gemini-1.5-flash →
+    gemini-2.0-flash-lite → gemini-2.5-pro
+    Both the new google-genai SDK and legacy google-generativeai SDK are
+    supported, with automatic SDK detection and fallback.
+
+  • Analysis results are cached for 48 hours using MD5-keyed JSON files in
+    the cache/ directory, avoiding repeated API calls for the same floor plan.
+
+  • Rate limit errors (HTTP 429) trigger exponential backoff retries before
+    falling through to the next model in the chain.
+
+SECURITY & RELIABILITY:
+------------------------
+  • helmet.js sets secure HTTP headers on the Express server.
+  • express-rate-limit protects public endpoints from abuse.
+  • bcryptjs hashes all passwords before storage; plain passwords are never
+    persisted.
+  • JWT tokens expire (configurable via JWT_SECRET + expiry settings).
+  • International phone numbers are validated against a regex pattern on
+    registration (e.g., +91XXXXXXXXXX, +1XXXXXXXXXX).
+  • CORS is restricted to localhost origins in development.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. CHALLENGES & FUTURE GOALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHALLENGES ENCOUNTERED:
+------------------------
+
+  1. AI Model Reliability
+     Gemini models frequently hit quota limits (HTTP 429) during high-volume
+     testing. The solution was a 5-model fallback chain with exponential
+     backoff, and a 48-hour disk cache to avoid re-calling the API for the
+     same floor plan image.
+
+  2. Floor Plan Analysis Accuracy
+     Raw floor plan images vary enormously in style, resolution, and labeling.
+     The two-pass approach (description first, then structured extraction) and
+     a carefully engineered JSON schema prompt significantly improved exit and
+     room detection accuracy compared to a single-pass call.
+
+  3. GPS Availability in Indoor Environments
+     Browser GPS is unreliable indoors and on desktop browsers. The system
+     handles permission denials and low-accuracy readings gracefully, falling
+     back to a manually entered room/location. The Nominatim reverse-geocoder
+     is used (free, no API key) but has rate limits.
+
+  4. Real-Time Synchronization at Scale
+     Socket.IO room-based broadcasting avoids sending every event to every
+     client. Guests only receive broadcasts and evacuation events; staff and
+     dispatchers receive SOS alerts; admins receive everything. This keeps
+     the event stream manageable even with many concurrent connections.
+
+  5. SMS Without Blocking Responses
+     Twilio API calls were initially synchronous, causing slow API responses.
+     All SMS sends are now fire-and-forget using .catch() error handling, so
+     the REST response is returned immediately while SMS sends happen in the
+     background.
+
+  6. Cross-Platform Startup
+     Running three services (Node.js backend, Vite frontend, Python Flask) with
+     one command required concurrently in the root package.json and a start.sh
+     shell script. Windows path issues and Python environment conflicts needed
+     handling in the startup script.
+
+FUTURE GOALS:
+-------------
+
+  SHORT TERM:
+    □ Replace SQLite with PostgreSQL for production-grade persistence and
+      concurrent write safety.
+    □ Add push notifications (Firebase Cloud Messaging) as an alternative
+      to SMS for app-installed users.
+    □ Implement a mobile-first PWA wrapper so the app can be installed on
+      phones and receive background notifications.
+    □ Add voice-to-text SOS trigger: speak an emergency phrase to activate
+      the SOS without touch.
+
+  MEDIUM TERM:
+    □ Indoor positioning using BLE beacons or WiFi fingerprinting to replace
+      GPS with accurate room-level location detection.
+    □ Multi-building / multi-venue support with a venue selector and per-
+      venue floor plan management.
+    □ Responder mobile app with real-time navigation to the incident location
+      using device GPS and turn-by-turn street directions.
+    □ Analytics dashboard: heatmaps of historical incidents by floor/zone,
+      average response time trends, SMS delivery rates.
+    □ Two-way SMS: guests can reply "HELP" or "SAFE" via SMS to update their
+      status without opening the web app.
+
+  LONG TERM:
+    □ Computer vision upgrade: use A* pathfinding on a pixel grid derived from
+      the floor plan (the spatial_analyzer.py foundation is already present)
+      rather than relying entirely on Gemini text descriptions.
+    □ Digital twin integration: sync with building management systems (BMS)
+      to pull live fire sensor, sprinkler, and elevator data.
+    □ Multi-language support: evacuation route instructions and SMS alerts
+      generated in the user's preferred language via Gemini translation.
+    □ Drill & simulation mode: scheduled fire drill simulations with automatic
+      after-action reports on response times and evacuation completion rates.
+    □ Compliance reporting: auto-generate OSHA / local fire code incident
+      reports from alert data for regulatory submissions.
+
+
+================================================================================
+  TECHNOLOGY STACK SUMMARY
+================================================================================
+
+  Layer              | Technology
+  -------------------|-----------------------------------------------------------
+  Frontend           | React 18, Vite, TailwindCSS, Framer Motion
+  State Management   | Zustand
+  Routing            | React Router v6
+  Real-time          | Socket.IO (client + server)
+  HTTP Client        | Axios
+  Maps               | Leaflet / react-leaflet, OpenStreetMap, Nominatim
+  UI Components      | lucide-react, recharts, react-hot-toast
+  Backend            | Node.js, Express 4, Socket.IO, morgan, helmet
+  Authentication     | JWT (jsonwebtoken), bcryptjs
+  Database           | SQLite via sql.js
+  SMS                | Twilio SDK
+  AI — Vision/Text   | Google Gemini (gemini-2.0-flash primary)
+  AI — Voice         | Anthropic Claude (optional, keyword fallback)
+  Evacuation Service | Python 3, Flask, Flask-CORS, Pillow (PIL)
+  Caching            | Disk-based JSON cache (48h TTL)
+  Scheduling         | node-cron (sensor simulation)
+  Dev Tools          | nodemon, concurrently, ESM (Vite)
+
+================================================================================
+  END OF DOCUMENT
+================================================================================

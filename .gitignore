@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js
+node_modules/
+npm-debug.log*
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Large recorded video artifacts & YOLOv5 run outputs (exceeds GitHub 100 MB limit)
+*.avi
+sub-task-ai/yolov5-fire-detection/yolov5/runs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,208 @@
+================================================================
+   CRISISGUARD v2.0 — PPT READY CONTENT
+   (Copy-paste slide by slide)
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 1 — TITLE SLIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CrisisGuard v2.0
+Real-Time AI-Powered Emergency Response System
+
+• Combines human SOS alerts + AI threat detection + AI evacuation routing
+• Built for hotels, campuses, hospitals & public venues
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 2 — INTRODUCTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What is CrisisGuard v2.0?
+
+• A full-stack emergency response platform with AI-integrated threat detection
+• Two modules working together:
+    → crisis-response-v7   : Web app (Node.js + React)
+    → sub-task-ai          : AI camera detection engine (Python)
+
+User Roles:
+• Guest      — Trigger GPS-tracked SOS, receive SMS confirmation
+• Staff      — View live alert dashboard
+• Dispatcher — Assign responders, view GPS map
+• Admin      — Mass SMS broadcast, full system control
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 3 — IDEA / APPROACH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The Problem:
+• Emergency response tools are disconnected — human reports, AI cameras,
+  and evacuation planning all operate in silos
+
+Our Approach — "Zero-Gap Response":
+• Layer 1: Human SOS with GPS location → instant SMS to dispatchers
+• Layer 2: AI cameras detect fire & violence → auto-alert + evidence capture
+• Layer 3: AI-generated evacuation routes from uploaded floor plans
+
+Key Design Choices:
+• AI detection (Python) runs independently, feeds alerts via REST API
+• Twilio SMS ensures alerts reach staff even if dashboard is closed
+• 7-second sustained detection threshold prevents false alarms
+• Gemini AI model chain ensures evacuation service never goes down
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 4 — SOLUTION OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4 Core Subsystems:
+
+1. Crisis Response Web App (crisis-response-v7)
+   • React dashboard for guests, dispatchers & admins
+   • Node.js + SQLite backend with Socket.io real-time updates
+   • Twilio SMS on every SOS, responder assignment & admin broadcast
+
+2. AI Threat Detection Engine (sub-task-ai)
+   • YOLOv8n detects violence (punching, kicking, crowd fights)
+   • YOLOv5s (custom-trained) detects fire & flames
+   • Captures photo + 5-second video evidence on confirmed threat
+   • Live alert dashboard at localhost:5000
+
+3. Smart Evacuation Service (evacuation-service)
+   • Upload building floor plan → Gemini AI analyzes exits & rooms
+   • Generates turn-by-turn evacuation steps for any location
+   • Primary + alternate routes with safety tips & assembly point
+
+4. Fire Model Training (yolov5-fire-detection)
+   • Custom YOLOv5s trained on fire/flame image dataset
+   • Best weights used live in the detection engine
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 5 — HOW IT WORKS (DATA FLOW)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SOS Flow:
+  Guest holds SOS button
+  → GPS coordinates captured in browser
+  → Alert sent to backend with location
+  → Socket.io: all dashboards update in real time
+  → SMS sent to all admins & dispatchers (with map link)
+  → SMS confirmation sent to guest
+
+AI Detection Flow:
+  Camera feed → Violence + Fire models run every frame
+  → If threat sustained for 7 seconds:
+      → Snapshot + 5s video clip saved as evidence
+      → Alert POSTed to API server dashboard
+
+Evacuation Flow:
+  Dispatcher uploads floor plan image
+  → Gemini AI identifies exits, rooms, corridors
+  → User inputs their location + danger zone
+  → AI returns step-by-step evacuation route + safety tips
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 6 — TECHNICAL APPROACH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tech Stack:
+
+Frontend     : React 18 + Vite + Tailwind CSS + Zustand
+Backend      : Node.js + Express + Socket.io + SQLite
+SMS          : Twilio REST API
+Maps         : OpenStreetMap (embedded iframe) + Nominatim geocoding
+
+AI Engine    : Python 3.10+
+  • Violence : YOLOv8n + optical flow motion analysis
+  • Fire      : Custom YOLOv5s (trained on fire dataset)
+  • Framework : OpenCV, PyTorch, Ultralytics
+
+Evacuation   : Python Flask + Google Gemini AI
+  • Model chain: gemini-2.0-flash → 2.5-flash → 1.5-flash (auto-fallback)
+  • 48-hour cache to minimize API calls
+  • A* pathfinding for route drawing (no API key needed)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 7 — IMPLEMENTATION PLAN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Phase 1 — Core Backend       ✅ Done
+  • SQLite DB, REST API, Socket.io real-time events
+
+Phase 2 — SMS & GPS          ✅ Done
+  • Twilio integration, GPS capture, Nominatim geocoding
+
+Phase 3 — Frontend Dashboards ✅ Done
+  • Role-based views, SOS button, map, broadcast panel
+
+Phase 4 — AI Detection Engine ✅ Done
+  • Violence + Fire detection, evidence capture, API server
+
+Phase 5 — Evacuation Service  ✅ Done
+  • Floor plan upload, Gemini AI routing, caching
+
+Phase 6 — Full Integration    🔄 In Progress
+  • AI alerts → main dashboard, live camera embed, route map overlay
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 8 — CHALLENGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Challenge 1 — False Positives in Violence Detection
+  → Fixed with 7-second sustained threshold + proximity & speed checks
+
+Challenge 2 — Gemini API Rate Limits
+  → Fixed with 5-model fallback chain + exponential backoff + 48hr cache
+
+Challenge 3 — YOLOv5 / Ultralytics Compatibility Bug
+  → Fixed with runtime monkey-patch (torch_load missing in newer versions)
+
+Challenge 4 — Indoor GPS Accuracy (15–50m error)
+  → Stored accuracy value + human-readable address shown to dispatcher
+
+Challenge 5 — SMS Without Twilio Credentials
+  → Graceful fallback: all SMS logged to console, app fully functional
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 9 — FUTURE GOALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Short Term (v2.1):
+  • AI detection alerts flow directly into dispatcher dashboard
+  • Live camera feed embedded in dispatcher view
+  • Web Push notifications alongside SMS
+
+Medium Term (v3.0):
+  • Multi-camera support (N streams simultaneously)
+  • Crowd density estimation at exits
+  • Historical analytics dashboard (alert trends, response times)
+  • Mobile app for responders (React Native)
+
+Long Term (v4.0 — Production):
+  • Multi-building command center view
+  • IoT sensor integration (smoke, heat, access control)
+  • Auto-generated incident reports (PDF) for compliance
+  • Offline-first PWA mode for network outages
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SLIDE 10 — THANK YOU / SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CrisisGuard v2.0 — Key Takeaways:
+
+✅  Real-time SOS with GPS + Twilio SMS alerts
+✅  AI detects fire & violence from live camera feeds
+✅  Evidence auto-captured (photo + video) on confirmed threat
+✅  Gemini AI generates evacuation routes from floor plans
+✅  Role-based dashboard: Guest → Staff → Dispatcher → Admin
+✅  Works without Twilio or Gemini keys (graceful fallbacks)
+
+================================================================
